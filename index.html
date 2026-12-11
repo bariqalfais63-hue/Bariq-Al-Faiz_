@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahasa Inggris Wajib — Unit 1 & Unit 2 Study Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      max-width: 740px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .student-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .meta-item span {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .edit-btn,
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .edit-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      justify-self: start;
+    }
+
+    .edit-btn:hover {
+      background: #eff6ff;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Sections */
+    section.unit-section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 84px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+      color: var(--text);
+    }
+
+    .unit-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .unit-tag.u2 {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--primary-dark);
+    }
+
+    .unit-2-theme h3 {
+      color: var(--accent);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .lesson-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .lesson-pill strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .lesson-pill span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Grammar */
+    .grammar-block {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .grammar-block:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0.5rem;
+    }
+
+    .grammar-block h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      margin: 0.85rem 0;
+    }
+
+    .formula-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .unit-2-theme .formula-box {
+      border-left-color: var(--accent);
+    }
+
+    .formula-box span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .markers {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .examples-list {
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .examples-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Vocabulary */
+    .vocab-controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .vocab-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+    }
+
+    .vocab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .vocab-pos {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .unit-2-theme .vocab-pos {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .vocab-meaning {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .vocab-example {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* Quiz */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .question-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .q-text {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1.25rem;
+    }
+
+    .score-banner {
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      font-weight: 600;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 1.75rem 1.25rem;
+      }
+      .card {
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">English Wajib • Unit 1 & 2</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#unit1">Unit 1: Outstanding People</a>
+        <a href="#unit2">Unit 2: Survival</a>
+        <a href="#quiz">Practice Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME SECTION -->
+    <section id="home" class="hero">
+      <span class="hero-badge">Bahasa Inggris Wajib • Interactive Study Guide</span>
+      <h1>Unit 1: Outstanding People &amp; Unit 2: Survival</h1>
+      <p>
+        An interactive review guide covering key grammar formulas, time markers and usage rules,
+        curated vocabulary, and an instant-feedback practice quiz based on Unit 1 and Unit 2.
+      </p>
+      <div class="student-box">
+        <div class="meta-item">
+          <strong>Subject</strong>
+          <span>Bahasa Inggris Wajib</span>
+        </div>
+        <div class="meta-item">
+          <strong>Class</strong>
+          <span id="display-class">XII MIPA / IPS — Edit Class</span>
+        </div>
+        <div class="meta-item">
+          <strong>Group / Student Name(s)</strong>
+          <span id="display-names">Edit Student / Group Member Names</span>
+        </div>
+        <button type="button" class="edit-btn" id="edit-info-btn">Edit Class &amp; Names</button>
+      </div>
+    </section>
+
+    <!-- UNIT 1 SECTION -->
+    <section id="unit1" class="unit-section">
+      <div class="section-header">
+        <h2>Unit 1: Outstanding People</h2>
+        <span class="unit-tag">Lessons 1A – 1D</span>
+      </div>
+
+      <!-- Topic & Theme Overview -->
+      <div class="card">
+        <h3>1. Topic &amp; Theme Overview</h3>
+        <p>
+          <strong>Unit 1</strong> explores inspiring figures, personal qualities, overcoming challenges,
+          and everyday communication skills such as breaking off a conversation, explaining instructions,
+          checking understanding, and writing an article about someone remarkable.
+        </p>
+        <div class="lesson-grid">
+          <div class="lesson-pill">
+            <strong>1A Discuss people you admire</strong>
+            <span>Review of tenses • Character adjectives • The letter <em>e</em> &amp; word stress</span>
+          </div>
+          <div class="lesson-pill">
+            <strong>1B Discuss a challenge</strong>
+            <span>Questions • Trying and succeeding • Wordpower: <em>make</em></span>
+          </div>
+          <div class="lesson-pill">
+            <strong>1C Explain what to do &amp; check understanding</strong>
+            <span>Rapid speech • Breaking off a conversation • Explaining &amp; checking understanding</span>
+          </div>
+          <div class="lesson-pill">
+            <strong>1D Write an article</strong>
+            <span>Structuring a profile/article about an outstanding person or achievement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grammar Focus -->
+      <div class="card">
+        <h3>2. Grammar Focus</h3>
+
+        <div class="grammar-block">
+          <h4>A. Review of Tenses (Present Simple, Present Continuous, Past Simple, Present Perfect)</h4>
+          <p>
+            Used to describe routines and permanent facts (Present Simple), actions happening now or
+            temporary trends (Present Continuous), finished past events (Past Simple), and past actions
+            with present relevance or unfinished time (Present Perfect).
+          </p>
+          <div class="formula-grid">
+            <div class="formula-box">
+              <span>Present Simple</span>
+              (+) S + V1(-s/-es) | (-) S + do/does not + V1 | (?) Do/Does + S + V1?
+            </div>
+            <div class="formula-box">
+              <span>Present Continuous</span>
+              (+) S + am/is/are + V-ing | (-) S + am/is/are not + V-ing | (?) Am/Is/Are + S + V-ing?
+            </div>
+            <div class="formula-box">
+              <span>Past Simple</span>
+              (+) S + V2 | (-) S + did not + V1 | (?) Did + S + V1?
+            </div>
+            <div class="formula-box">
+              <span>Present Perfect</span>
+              (+) S + have/has + V3 | (-) S + have/has not + V3 | (?) Have/Has + S + V3?
+            </div>
+          </div>
+          <p class="markers">
+            <strong>Time Markers &amp; Usage:</strong> <em>always, usually, every day</em> (Present Simple);
+            <em>now, at the moment, currently</em> (Present Continuous); <em>yesterday, last year, in 2018</em>
+            (Past Simple); <em>ever, never, already, yet, since, for</em> (Present Perfect).
+          </p>
+          <ol class="examples-list">
+            <li>My mentor <strong>volunteers</strong> at the community library every Saturday.</li>
+            <li>She <strong>is currently preparing</strong> a speech for the youth leadership summit.</li>
+            <li>He <strong>founded</strong> the charity five years ago after completing his research.</li>
+            <li>They <strong>have already raised</strong> enough funds to build two village clinics.</li>
+          </ol>
+        </div>
+
+        <div class="grammar-block">
+          <h4>B. Question Forms (Direct, Wh-, Subject, and Indirect/Polite Questions)</h4>
+          <p>
+            Questions gather information, confirm facts, or ask about the subject of a sentence.
+            When the question word is the subject, auxiliary <em>do/does/did</em> is not used in affirmative word order.
+          </p>
+          <div class="formula-grid">
+            <div class="formula-box">
+              <span>Yes/No &amp; Wh- Questions</span>
+              (Wh-) + auxiliary/modal + S + main verb?
+            </div>
+            <div class="formula-box">
+              <span>Subject Questions</span>
+              Who/What + V(tense) + object/complement?
+            </div>
+            <div class="formula-box">
+              <span>Indirect Questions</span>
+              Polite starter + Wh-/if/whether + S + V (statement order)
+            </div>
+          </div>
+          <p class="markers">
+            <strong>Usage Rules:</strong> Invert auxiliary and subject in direct questions, but keep
+            normal
